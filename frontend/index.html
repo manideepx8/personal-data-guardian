@@ -61,23 +61,11 @@
           <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
           <span>Social Engineering</span>
         </button>
-        <button type="button" class="nav-item nav-locked" data-section="credential-safety" disabled aria-disabled="true" title="Complete Owner-Only Search verification first to unlock.">
-          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
-          <span>Credential Safety</span>
-        </button>
 
         <div class="nav-group-label" aria-hidden="true">Insights &amp; System</div>
         <button type="button" class="nav-item" data-section="history">
           <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
           <span>Scan History</span>
-        </button>
-        <button type="button" class="nav-item" data-section="analytics">
-          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
-          <span>Analytics</span>
-        </button>
-        <button type="button" class="nav-item" data-section="settings">
-          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg></span>
-          <span>Settings</span>
         </button>
         <button type="button" class="nav-item" data-section="how-it-works">
           <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
@@ -235,7 +223,6 @@
                 <button type="button" class="quick-link-btn" data-nav-jump="phishing"><strong>Phishing Analysis</strong><span>Delimiter &amp; suspicious URL check</span></button>
                 <button type="button" class="quick-link-btn" data-nav-jump="impersonation"><strong>Impersonation Check</strong><span>Lookalike handle review &amp; links</span></button>
                 <button type="button" class="quick-link-btn" data-nav-jump="social-engineering"><strong>Social Engineering</strong><span>Over-sharing &amp; misuse tips</span></button>
-                <button type="button" class="quick-link-btn" data-nav-jump="credential-safety"><strong>Credential Safety</strong><span>Zero password collection guidance</span></button>
                 <button type="button" class="quick-link-btn" data-nav-jump="exposure-report"><strong>Exposure Report</strong><span>Combined 3-tier priority report</span></button>
               </div>
             </div>
@@ -438,50 +425,6 @@
           </div>
         </section>
 
-        <!-- 7. Credential Safety (NO PASSWORD INPUT BOX EVER) -->
-        <section id="section-credential-safety" class="content-section" aria-labelledby="heading-credential-safety" hidden>
-          <div class="section-header-row">
-            <div>
-              <h2 id="heading-credential-safety" class="section-heading">Credential Safety</h2>
-              <p class="section-desc">Safe credential hygiene guidance and authorized external breach-check services. No passwords are ever requested here.</p>
-            </div>
-            <button type="button" class="btn btn-secondary" id="cred-refresh-btn">Refresh Guidance</button>
-          </div>
-
-          <div class="notice-banner notice-safe" role="note">
-            <span class="notice-icon" aria-hidden="true">✓</span>
-            <div><strong>Zero Password Collection:</strong> This application intentionally contains <strong>no password input field</strong>. Never type your real passwords into untrusted tools. <strong>Important:</strong> Seeing a <em>public email address does not mean your account is compromised</em>.</div>
-          </div>
-
-          <div class="dashboard-grid mb-20">
-            <article class="card">
-              <div class="card-header"><h3>Why Password Reuse Is Risky</h3></div>
-              <div class="card-body">
-                <ul class="clean-list">
-                  <li><strong>Credential Stuffing:</strong> Attackers test email/password pairs leaked from one site across banking, email, and shopping accounts automatically.</li>
-                  <li><strong>Single Breach Impact:</strong> One reused password turns a minor third-party breach into account takeover across critical services.</li>
-                  <li><strong>Public Email ≠ Compromised:</strong> An exposed email address only creates spam/phishing targeting risk — it does not prove a password leaked.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-header"><h3>Stronger Defense: MFA &amp; Passkeys</h3></div>
-              <div class="card-body">
-                <ul class="clean-list">
-                  <li><strong>Passkeys / Hardware Keys:</strong> Phishing-resistant sign-in tied to your device and the real domain.</li>
-                  <li><strong>Authenticator App (TOTP):</strong> Prefer app-based codes over SMS where possible to reduce SIM-swap risk.</li>
-                  <li><strong>Password Manager:</strong> Generate unique 16+ character passwords for every account so no breach cascades.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <div id="cred-dynamic-content" aria-live="polite">
-            <div class="card"><div class="card-body"><p class="empty-state">Loading authorized external service links from backend...</p></div></div>
-          </div>
-        </section>
-
         <!-- 8. Scan History -->
         <section id="section-history" class="content-section" aria-labelledby="heading-history" hidden>
           <div class="section-header-row">
@@ -509,100 +452,6 @@
                   <tr><td colspan="6" class="empty-state">No scan history recorded.</td></tr>
                 </tbody>
               </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- 9. Analytics -->
-        <section id="section-analytics" class="content-section" aria-labelledby="heading-analytics" hidden>
-          <div class="section-header-row">
-            <div>
-              <h2 id="heading-analytics" class="section-heading">Analytics</h2>
-              <p class="section-desc">Aggregated metadata metrics, category distribution, and sliding-window rate-limit status.</p>
-            </div>
-            <button type="button" class="btn btn-secondary" id="refresh-analytics-btn">Refresh Metrics</button>
-          </div>
-
-          <div class="dashboard-grid mb-20">
-            <article class="card">
-              <div class="card-header"><h3>Findings by Category</h3></div>
-              <div class="card-body" id="analytics-categories">
-                <p class="empty-state">No category metrics recorded yet.</p>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-header"><h3>Engine Performance &amp; Health</h3></div>
-              <div class="card-body">
-                <dl class="stats-list">
-                  <div class="stats-row"><dt>Backend Engine</dt><dd id="stat-engine-version">C++17 PDG Server</dd></div>
-                  <div class="stats-row"><dt>Total Recorded Entries</dt><dd id="stat-total-scans">0</dd></div>
-                  <div class="stats-row"><dt>Average Risk Score</dt><dd id="stat-avg-risk">0 / 100</dd></div>
-                  <div class="stats-row"><dt>Average Duration</dt><dd id="stat-avg-time">0 ms</dd></div>
-                  <div class="stats-row"><dt>Total Bytes Logged</dt><dd id="stat-total-bytes">0 B</dd></div>
-                </dl>
-              </div>
-            </article>
-          </div>
-
-          <div class="dashboard-grid">
-            <article class="card">
-              <div class="card-header"><h3>Records by Risk Level</h3></div>
-              <div class="card-body" id="analytics-risk-levels">
-                <p class="empty-state">No risk-level distribution recorded yet.</p>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-header"><h3>API Sliding-Window Rate Limit</h3></div>
-              <div class="card-body">
-                <dl class="stats-list">
-                  <div class="stats-row"><dt>Window Duration</dt><dd id="rl-window">60 s</dd></div>
-                  <div class="stats-row"><dt>Requests in Window</dt><dd id="rl-usage">0 / 60</dd></div>
-                  <div class="stats-row"><dt>Remaining Capacity</dt><dd id="rl-remaining">60</dd></div>
-                  <div class="stats-row"><dt>Limiter Status</dt><dd id="rl-status"><span class="badge badge-low">● OK</span></dd></div>
-                </dl>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- 10. Settings -->
-        <section id="section-settings" class="content-section" aria-labelledby="heading-settings" hidden>
-          <h2 id="heading-settings" class="section-heading">Settings</h2>
-          <p class="section-desc">Configure active detection categories, risk thresholds, and privacy safeguards used by the backend engine.</p>
-
-          <div class="card">
-            <div class="card-body">
-              <form id="settings-form">
-                <fieldset class="fieldset">
-                  <legend>Enabled Sensitive Data Categories</legend>
-                  <div class="checkbox-grid">
-                    <label class="checkbox-label"><input type="checkbox" name="cat" value="email" checked /> Email Addresses</label>
-                    <label class="checkbox-label"><input type="checkbox" name="cat" value="phone" checked /> Phone Numbers</label>
-                    <label class="checkbox-label"><input type="checkbox" name="cat" value="credit_card" checked /> Payment Cards</label>
-                    <label class="checkbox-label"><input type="checkbox" name="cat" value="bank_account" checked /> Bank Accounts</label>
-                    <label class="checkbox-label"><input type="checkbox" name="cat" value="govt_id" checked /> Government IDs</label>
-                    <label class="checkbox-label"><input type="checkbox" name="cat" value="password" checked /> Passwords</label>
-                    <label class="checkbox-label"><input type="checkbox" name="cat" value="api_key" checked /> API Keys &amp; Tokens</label>
-                  </div>
-                </fieldset>
-
-                <fieldset class="fieldset">
-                  <legend>Privacy &amp; Storage</legend>
-                  <label class="checkbox-label">
-                    <input type="checkbox" id="setting-store-raw" disabled />
-                    Privacy lock active: raw sensitive text is never stored in local history
-                  </label>
-                </fieldset>
-
-                <div class="form-group">
-                  <label for="setting-high-threshold" class="form-label">Critical Risk Threshold (0–100)</label>
-                  <input type="number" id="setting-high-threshold" class="form-input" min="1" max="100" value="75" />
-                </div>
-
-                <button type="submit" class="btn btn-primary">Save Settings</button>
-              </form>
             </div>
           </div>
         </section>

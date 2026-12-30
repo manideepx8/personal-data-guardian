@@ -25,7 +25,6 @@
     "impersonation",
     "phishing",
     "social-engineering",
-    "credential-safety",
   ]);
 
   const SECTION_TITLES = {
@@ -36,10 +35,7 @@
     impersonation: "Impersonation Check",
     phishing: "Phishing & Message Analysis",
     "social-engineering": "Social Engineering Assessment",
-    "credential-safety": "Credential Safety",
     history: "Scan History",
-    analytics: "Analytics",
-    settings: "Settings",
     "how-it-works": "How It Works",
   };
 
@@ -209,9 +205,6 @@
       loadAnalytics();
     }
     if (sectionId === "history") loadHistory();
-    if (sectionId === "analytics") loadAnalytics();
-    if (sectionId === "settings") loadSettings();
-    if (sectionId === "credential-safety") loadCredentialSafety();
   }
 
   // Backend Health Check
@@ -835,57 +828,20 @@
   async function loadAnalytics() {
     try {
       const data = await PdgApi.getAnalytics();
-      $("#stat-total-scans").textContent = String(data.total_scans ?? 0);
-      $("#kpi-total-findings").textContent = String(data.total_findings ?? 0);
-      $("#stat-avg-risk").textContent = `${Number(data.average_risk_score ?? 0).toFixed(1)} / 100`;
-      $("#stat-avg-time").textContent = `${Number(data.average_duration_ms ?? data.avgScanTimeMs ?? 0).toFixed(2)} ms`;
-      $("#stat-total-bytes").textContent = `${data.total_bytes_scanned ?? data.totalBytesScanned ?? 0} B`;
-
-      const catEntries = Object.entries(data.category_totals ?? data.byCategory ?? {});
-      $("#analytics-categories").innerHTML = catEntries.length
-        ? `<dl class="stats-list">${catEntries.map(([k, v]) => `<div class="stats-row"><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join("")}</dl>`
-        : `<p class="empty-state">No category metrics recorded yet.</p>`;
-
-      const lvlCounts = data.risk_level_counts ?? {};
-      const lvlEntries = Object.entries(lvlCounts);
-      $("#analytics-risk-levels").innerHTML = lvlEntries.length
-        ? `<dl class="stats-list">${lvlEntries.map(([k, v]) => `<div class="stats-row"><dt>${severityBadge(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join("")}</dl>`
-        : `<p class="empty-state">No risk-level distribution recorded yet.</p>`;
-
+      if ($("#kpi-total-findings")) $("#kpi-total-findings").textContent = String(data.total_findings ?? 0);
       if (!state.lastReportData) {
-        updateDashboardRiskBars(lvlCounts);
+        updateDashboardRiskBars(data.risk_level_counts ?? {});
       }
     } catch (_) {
-      // Keep default analytics state if backend offline
+      // Keep default KPI state if backend offline
     }
 
     try {
       const rl = await PdgApi.getRateLimitStatus();
       const maxReq = rl.max_requests ?? 60;
       const rem = rl.remaining ?? 0;
-      $("#rl-window").textContent = `${rl.window_seconds ?? 60} s`;
-      $("#rl-usage").textContent = `${rl.requests_in_window ?? 0} / ${maxReq}`;
-      $("#rl-remaining").textContent = String(rem);
-      $("#kpi-rate-remaining").innerHTML = `${escapeHtml(rem)}<span class="kpi-unit">/${escapeHtml(maxReq)}</span>`;
-      $("#rl-status").innerHTML = rl.rate_limited
-        ? '<span class="badge badge-critical">▲ Rate Limited</span>'
-        : '<span class="badge badge-low">● OK</span>';
-    } catch (_) {
-      $("#rl-status").innerHTML = '<span class="badge badge-neutral">○ Unavailable</span>';
-    }
-  }
-
-  async function loadSettings() {
-    try {
-      const cfg = await PdgApi.getSettings();
-      if (cfg.enabled_categories) {
-        $$("input[name='cat']").forEach((cb) => {
-          if (cfg.enabled_categories[cb.value] !== undefined) cb.checked = Boolean(cfg.enabled_categories[cb.value]);
-        });
-      }
-      if ($("#setting-store-raw")) $("#setting-store-raw").checked = false;
-      if (cfg.high_threshold !== undefined && $("#setting-high-threshold")) {
-        $("#setting-high-threshold").value = cfg.high_threshold;
+      if ($("#kpi-rate-remaining")) {
+        $("#kpi-rate-remaining").innerHTML = `${escapeHtml(rem)}<span class="kpi-unit">/${escapeHtml(maxReq)}</span>`;
       }
     } catch (_) {
       // Ignore if backend offline
@@ -994,10 +950,7 @@
       showInlineError("se-error", "");
     });
 
-    // Credential Safety
-    $("#cred-refresh-btn")?.addEventListener("click", loadCredentialSafety);
-
-    // History & Analytics
+    // History
     $("#history-tbody")?.addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-action='delete-history']");
       if (!btn || !btn.dataset.id) return;
@@ -1018,23 +971,6 @@
         showAlert("Scan history cleared.");
       } catch (err) {
         showAlert(`Failed to clear history: ${err.message}`, true);
-      }
-    });
-    $("#refresh-analytics-btn")?.addEventListener("click", loadAnalytics);
-
-    // Settings
-    $("#settings-form")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const enabled_categories = {};
-      $$("input[name='cat']").forEach((c) => {
-        enabled_categories[c.value] = c.checked;
-      });
-      const high_threshold = Number($("#setting-high-threshold").value) || 75;
-      try {
-        await PdgApi.saveSettings({ enabled_categories, store_raw_sensitive_data: false, high_threshold });
-        showAlert("Settings saved to C++ backend.");
-      } catch (err) {
-        showAlert(`Could not save settings: ${err.message}`, true);
       }
     });
 
@@ -1071,7 +1007,6 @@
     syncOwnerSession();
     loadHistory();
     loadAnalytics();
-    loadSettings();
   }
 
   // --- Owner-Only Digital Footprint Self-Search & 401 Lockout ---
