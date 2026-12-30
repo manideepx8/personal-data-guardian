@@ -1,0 +1,36 @@
+# Build artifacts
+build/
+cmake-build-*/
+out/
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.pdb
+
+# IDE / Editor
+.vscode/
+.idea/
+.cache/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local data / secrets / logs
+data/*.json
+data/*.db
+data/*.log
+data/.search_pepper
+!data/.gitkeep
+*.log
+
+# Learning materials (local only)
+PersonalDataGuardian_Learning_Materials/

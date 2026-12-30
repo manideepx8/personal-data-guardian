@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Data Guardian — Privacy Exposure Assessment</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">Data Guardian</span>
+          <span class="brand-subtitle">Local Privacy Engine</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Sections">
+        <div class="nav-group-label" aria-hidden="true">Workspace</div>
+        <button type="button" class="nav-item" data-section="owner-search">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <span>Owner-Only Search</span>
+        </button>
+        <a href="/admin/approvals" class="nav-item nav-link">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <span>Admin Approvals</span>
+        </a>
+
+        <div class="nav-group-label" aria-hidden="true">Overview</div>
+        <button type="button" class="nav-item active" data-section="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-section="exposure-report">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg></span>
+          <span>Exposure Report</span>
+        </button>
+
+        <div class="nav-group-label" aria-hidden="true">Privacy Checks <span id="privacy-checks-lock-hint" class="badge badge-neutral nav-group-badge">Locked</span></div>
+        <button type="button" class="nav-item nav-locked" data-section="profile-search" disabled aria-disabled="true" title="Complete Owner-Only Search verification first to unlock.">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 7-6s7 2 7 6"/><path d="m21 21-3-3"/></svg></span>
+          <span>Username Search</span>
+        </button>
+        <button type="button" class="nav-item nav-locked" data-section="impersonation" disabled aria-disabled="true" title="Complete Owner-Only Search verification first to unlock.">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span>Impersonation Check</span>
+        </button>
+        <button type="button" class="nav-item nav-locked" data-section="phishing" disabled aria-disabled="true" title="Complete Owner-Only Search verification first to unlock.">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8v3"/><path d="M12 14h.01"/></svg></span>
+          <span>Phishing Analysis</span>
+        </button>
+        <button type="button" class="nav-item nav-locked" data-section="social-engineering" disabled aria-disabled="true" title="Complete Owner-Only Search verification first to unlock.">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+          <span>Social Engineering</span>
+        </button>
+        <button type="button" class="nav-item nav-locked" data-section="credential-safety" disabled aria-disabled="true" title="Complete Owner-Only Search verification first to unlock.">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+          <span>Credential Safety</span>
+        </button>
+
+        <div class="nav-group-label" aria-hidden="true">Insights &amp; System</div>
+        <button type="button" class="nav-item" data-section="history">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span>Scan History</span>
+        </button>
+        <button type="button" class="nav-item" data-section="analytics">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          <span>Analytics</span>
+        </button>
+        <button type="button" class="nav-item" data-section="settings">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg></span>
+          <span>Settings</span>
+        </button>
+        <button type="button" class="nav-item" data-section="how-it-works">
+          <span class="nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+          <span>How It Works</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status" id="api-status" role="status" aria-live="polite">
+          <span class="status-dot offline" id="api-status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking backend...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <h1 class="page-title" id="page-title">Dashboard</h1>
+        </div>
+        <div class="top-bar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-nav-jump="profile-search">Username Search</button>
+          <button type="button" class="btn btn-primary" id="quick-report-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>New Report</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <div id="alert-banner" class="alert-banner hidden" role="alert">
+        <span id="alert-message"></span>
+        <button type="button" class="alert-close" id="alert-close" aria-label="Dismiss notification">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- 1. Dashboard -->
+        <section id="section-dashboard" class="content-section active" aria-labelledby="heading-dashboard">
+          <h2 id="heading-dashboard" class="sr-only">Dashboard Overview</h2>
+
+          <div class="notice-banner notice-info" role="note">
+            <span class="notice-icon" aria-hidden="true">ℹ</span>
+            <div>
+              <strong>Privacy Notice:</strong> All analysis runs locally on your C++17 server (<code>127.0.0.1</code>). Raw sensitive values and passwords are <strong>never</strong> collected or saved to history. Profile discovery and impersonation checks use an offline <strong>Demo Fictional Catalog</strong> — no external websites are scraped.
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-accent-cyan">
+              <div class="kpi-header">
+                <div class="kpi-label">Recorded Entries</div>
+                <span class="kpi-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpi-total-scans">0</div>
+              <div class="kpi-meta">Metadata-only local history</div>
+            </article>
+            <article class="kpi-card kpi-accent-amber">
+              <div class="kpi-header">
+                <div class="kpi-label">Total Findings</div>
+                <span class="kpi-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpi-total-findings">0</div>
+              <div class="kpi-meta">Across saved history records</div>
+            </article>
+            <article class="kpi-card kpi-accent-rose">
+              <div class="kpi-header">
+                <div class="kpi-label">Latest Report Score</div>
+                <span class="kpi-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpi-risk-score">0<span class="kpi-unit">/100</span></div>
+              <div class="kpi-meta" id="kpi-risk-level"><span class="badge badge-low">● LOW</span></div>
+            </article>
+            <article class="kpi-card kpi-accent-emerald">
+              <div class="kpi-header">
+                <div class="kpi-label">API Rate Capacity</div>
+                <span class="kpi-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpi-rate-remaining">60<span class="kpi-unit">/60</span></div>
+              <div class="kpi-meta">Sliding 60 s window left</div>
+            </article>
+          </div>
+
+          <article class="card mb-20">
+            <div class="card-header">
+              <h3>3-Tier Finding Classification Legend</h3>
+              <span class="badge badge-info">ℹ Honest Evidence Distinction</span>
+            </div>
+            <div class="card-body">
+              <div class="tier-grid">
+                <div class="tier-card tier-exposed">
+                  <h4><span class="badge badge-info">ℹ Tier 1</span> Publicly Exposed Information</h4>
+                  <p>Details visible in sample public profiles, bios, or submitted text (e.g., email, phone, location, workplace). Visibility alone does not prove misuse or compromise.</p>
+                </div>
+                <div class="tier-card tier-risk">
+                  <h4><span class="badge badge-high">◆ Tier 2</span> Potential Privacy Risks</h4>
+                  <p>Heuristic warnings such as cross-account correlation, lookalike handles, suspicious URLs, unbalanced delimiters, or password-reuse hygiene risks.</p>
+                </div>
+                <div class="tier-card tier-incident">
+                  <h4><span class="badge badge-low">● Tier 3</span> Verified Security Incidents</h4>
+                  <p>Confirmed breaches or verified malicious accounts. Because no live breach or platform verification API is connected, this tier stays empty unless confirmed externally.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="dashboard-grid mb-20">
+            <article class="card">
+              <div class="card-header"><h3>Recent Activity Summary</h3></div>
+              <div class="card-body" id="dashboard-recent-report">
+                <p class="empty-state">No exposure report run in this session yet. Go to <strong>Exposure Report</strong> to combine username, message, and text checks.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><h3>Risk Breakdown</h3></div>
+              <div class="card-body">
+                <div class="risk-bars">
+                  <div class="risk-bar-row">
+                    <span class="badge badge-critical">▲ Critical</span>
+                    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Critical risk percentage"><div class="progress-fill critical" id="bar-critical" style="width: 0%"></div></div>
+                    <span class="risk-count" id="count-critical">0</span>
+                  </div>
+                  <div class="risk-bar-row">
+                    <span class="badge badge-high">◆ High</span>
+                    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="High risk percentage"><div class="progress-fill high" id="bar-high" style="width: 0%"></div></div>
+                    <span class="risk-count" id="count-high">0</span>
+                  </div>
+                  <div class="risk-bar-row">
+                    <span class="badge badge-medium">■ Medium</span>
+                    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Medium risk percentage"><div class="progress-fill medium" id="bar-medium" style="width: 0%"></div></div>
+                    <span class="risk-count" id="count-medium">0</span>
+                  </div>
+                  <div class="risk-bar-row">
+                    <span class="badge badge-low">● Low</span>
+                    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Low risk percentage"><div class="progress-fill low" id="bar-low" style="width: 0%"></div></div>
+                    <span class="risk-count" id="count-low">0</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header"><h3>Quick Assessments</h3></div>
+            <div class="card-body">
+              <div class="quick-links-grid">
+                <button type="button" class="quick-link-btn" data-nav-jump="profile-search"><strong>Username Search</strong><span>Consent-gated demo catalog lookup</span></button>
+                <button type="button" class="quick-link-btn" data-nav-jump="phishing"><strong>Phishing Analysis</strong><span>Delimiter &amp; suspicious URL check</span></button>
+                <button type="button" class="quick-link-btn" data-nav-jump="impersonation"><strong>Impersonation Check</strong><span>Lookalike handle review &amp; links</span></button>
+                <button type="button" class="quick-link-btn" data-nav-jump="social-engineering"><strong>Social Engineering</strong><span>Over-sharing &amp; misuse tips</span></button>
+                <button type="button" class="quick-link-btn" data-nav-jump="credential-safety"><strong>Credential Safety</strong><span>Zero password collection guidance</span></button>
+                <button type="button" class="quick-link-btn" data-nav-jump="exposure-report"><strong>Exposure Report</strong><span>Combined 3-tier priority report</span></button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 2. Exposure Report -->
+        <section id="section-exposure-report" class="content-section" aria-labelledby="heading-exposure-report" hidden>
+          <div class="section-header-row">
+            <div>
+              <h2 id="heading-exposure-report" class="section-heading">Exposure Report</h2>
+              <p class="section-desc">Combine username lookup, suspicious message review, and sensitive text analysis into one severity-prioritized 3-tier report.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="report-pull-btn">Pull Current Inputs</button>
+          </div>
+
+          <div class="card mb-20">
+            <div class="card-body">
+              <form id="report-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="report-username" class="form-label">Username (Optional — Demo Catalog)</label>
+                    <input type="text" id="report-username" class="form-input" placeholder="e.g., alex_dev" maxlength="40" />
+                    <span class="form-hint">2–40 chars: letters, digits, <code>.</code>, <code>_</code>, <code>-</code></span>
+                  </div>
+                  <div class="form-group consent-align">
+                    <label class="consent-box consent-inline" for="report-consent">
+                      <input type="checkbox" id="report-consent" />
+                      <span>I authorize checking my own username against the offline <strong>Demo Fictional Catalog</strong>.</span>
+                    </label>
+                  </div>
+                  <div class="form-group full-span">
+                    <label for="report-message" class="form-label">Suspicious Message or URL (Optional)</label>
+                    <textarea id="report-message" class="code-textarea" rows="3" placeholder="Paste a message, email snippet, or URL to evaluate phishing indicators..."></textarea>
+                  </div>
+                  <div class="form-group full-span">
+                    <label for="report-text" class="form-label">Public Bio or Sensitive Text (Optional)</label>
+                    <textarea id="report-text" class="code-textarea" rows="4" placeholder="Paste bio, profile text, or document text for combined risk assessment..."></textarea>
+                  </div>
+                </div>
+                <div id="report-error" class="notice-banner notice-warn hidden" role="alert"></div>
+                <div class="form-actions mt-12">
+                  <button type="submit" class="btn btn-primary btn-lg" id="report-generate-btn">Generate Exposure Report</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="report-results" aria-live="polite">
+            <div class="card"><div class="card-body"><p class="empty-state">Fill at least one field above and select <strong>Generate Exposure Report</strong>.</p></div></div>
+          </div>
+        </section>
+
+        <!-- 3. Username & Profile Search -->
+        <section id="section-profile-search" class="content-section" aria-labelledby="heading-profile-search" hidden>
+          <div class="section-header-row">
+            <div>
+              <h2 id="heading-profile-search" class="section-heading">Username &amp; Profile Search</h2>
+              <p class="section-desc">Check only your verified owner records using your linked handle or verified full name.</p>
+            </div>
+            <span class="badge badge-low">🔒 Owner-Verified Vault</span>
+          </div>
+
+          <div class="notice-banner notice-info" role="note">
+            <span class="notice-icon" aria-hidden="true">🔒</span>
+            <div><strong>Owner-Scoped Search Only:</strong> Only records tied to your verified session are returned. Enter one of your own handles (with or without <code>@</code>) or your verified full name. Entering another person's data triggers a warning on the 1st attempt (<code>403</code>) and locks your account on the 2nd attempt (<code>401</code>).<div id="profile-owner-hint" class="form-hint mt-12"></div></div>
+          </div>
+
+          <div class="card mb-20">
+            <div class="card-body">
+              <form id="profile-search-form" novalidate>
+                <div class="form-group">
+                  <label for="profile-username" class="form-label">Your Handle or Verified Full Name (Required)</label>
+                  <input type="text" id="profile-username" class="form-input" placeholder="e.g., @user_a_insta or Alice Verma" maxlength="80" aria-describedby="profile-username-hint" required />
+                  <span id="profile-username-hint" class="form-hint">Enter one of your verified handles (e.g., <code>@user_a_insta</code>, <code>alice-verma-dev</code>, <code>in/alice-verma</code>) or your verified full name.</span>
+                </div>
+                <label class="consent-box" for="profile-consent">
+                  <input type="checkbox" id="profile-consent" required />
+                  <span><strong>Required Consent:</strong> I confirm this is my own verified handle or full name and understand that matching usernames do not prove identity ownership.</span>
+                </label>
+                <div id="profile-error" class="notice-banner notice-warn hidden" role="alert"></div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="profile-search-btn">Search My Records</button>
+                  <button type="button" class="btn btn-ghost" id="profile-sample-btn">Use My Primary Handle</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="profile-results" aria-live="polite">
+            <div class="card"><div class="card-body"><p class="empty-state">Enter your own handle or verified full name, grant consent, and search to view your records.</p></div></div>
+          </div>
+        </section>
+
+        <!-- 4. Impersonation Check -->
+        <section id="section-impersonation" class="content-section" aria-labelledby="heading-impersonation" hidden>
+          <div class="section-header-row">
+            <div>
+              <h2 id="heading-impersonation" class="section-heading">Impersonation Check</h2>
+              <p class="section-desc">Compare your reference profile details against lookalike handles using two-pointer token similarity.</p>
+            </div>
+            <span class="badge badge-demo">◈ Demo Fictional Catalog</span>
+          </div>
+
+          <div class="notice-banner notice-warn" role="note">
+            <span class="notice-icon" aria-hidden="true">⚠</span>
+            <div><strong>Human Review Required:</strong> Similar usernames or shared profile details are <strong>never auto-declared fraudulent</strong>. Use only your own handle and verified full name — entering another person's data triggers a warning (<code>403</code>) and then a <code>401</code> lockout.<div id="imp-owner-hint" class="form-hint mt-12"></div></div>
+          </div>
+
+          <div class="card mb-20">
+            <div class="card-body">
+              <form id="impersonation-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="imp-username" class="form-label">Your Reference Handle or Name (Required)</label>
+                    <input type="text" id="imp-username" class="form-input" placeholder="e.g., @user_a_insta or Alice Verma" maxlength="80" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="imp-display-name" class="form-label">Your Display Name (Optional)</label>
+                    <input type="text" id="imp-display-name" class="form-input" placeholder="e.g., Alice Verma" />
+                  </div>
+                  <div class="form-group">
+                    <label for="imp-location" class="form-label">Location / City (Optional)</label>
+                    <input type="text" id="imp-location" class="form-input" placeholder="e.g., Bengaluru" />
+                  </div>
+                  <div class="form-group">
+                    <label for="imp-workplace" class="form-label">Workplace / School (Optional)</label>
+                    <input type="text" id="imp-workplace" class="form-input" placeholder="e.g., Northstar Labs" />
+                  </div>
+                </div>
+                <label class="consent-box" for="imp-consent">
+                  <input type="checkbox" id="imp-consent" required />
+                  <span><strong>Required Consent:</strong> I am checking my own verified reference profile against the offline Demo Fictional Catalog.</span>
+                </label>
+                <div id="imp-error" class="notice-banner notice-warn hidden" role="alert"></div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="imp-check-btn">Check Lookalike Profiles</button>
+                  <button type="button" class="btn btn-ghost" id="imp-sample-btn">Load My Profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="imp-results" aria-live="polite">
+            <div class="card"><div class="card-body"><p class="empty-state">Submit your reference handle to review lookalike candidates and official reporting links.</p></div></div>
+          </div>
+        </section>
+
+        <!-- 5. Phishing & Message Analysis -->
+        <section id="section-phishing" class="content-section" aria-labelledby="heading-phishing" hidden>
+          <h2 id="heading-phishing" class="section-heading">Phishing &amp; Message Analysis</h2>
+          <p class="section-desc">Validate message structure delimiters using a stack-based check, inspect URL indicators, and review OTP or urgency warnings.</p>
+
+          <div class="card mb-20">
+            <div class="card-body">
+              <form id="phishing-form" novalidate>
+                <div class="form-group">
+                  <label for="phishing-input" class="form-label">Message, Email, or Link Text</label>
+                  <textarea id="phishing-input" class="code-textarea" rows="6" placeholder="Paste a suspicious SMS, email, or chat message containing URLs, OTP requests, or urgent prompts..."></textarea>
+                </div>
+                <div id="phishing-error" class="notice-banner notice-warn hidden" role="alert"></div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="phishing-analyze-btn">Analyze Message</button>
+                  <button type="button" class="btn btn-ghost" id="phishing-sample-btn">Load Suspicious Sample</button>
+                  <button type="button" class="btn btn-ghost" id="phishing-clear-btn">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="phishing-results" aria-live="polite">
+            <div class="card"><div class="card-body"><p class="empty-state">Paste a message and select <strong>Analyze Message</strong> to inspect delimiters, links, and phishing cues.</p></div></div>
+          </div>
+        </section>
+
+        <!-- 6. Social Engineering -->
+        <section id="section-social-engineering" class="content-section" aria-labelledby="heading-social-engineering" hidden>
+          <h2 id="heading-social-engineering" class="section-heading">Social Engineering Assessment</h2>
+          <p class="section-desc">Inspect bios, posts, or public summaries for excessive personal details that could enable pretexting or targeted scams.</p>
+
+          <div class="card mb-20">
+            <div class="card-body">
+              <form id="se-form" novalidate>
+                <div class="form-group">
+                  <label for="se-input" class="form-label">Public Bio or Post Text</label>
+                  <textarea id="se-input" class="code-textarea" rows="5" placeholder="Paste a public profile bio, resume summary, or post (e.g., workplace, city, birth date, schedule, phone, email)..."></textarea>
+                </div>
+                <div id="se-error" class="notice-banner notice-warn hidden" role="alert"></div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="se-analyze-btn">Assess Exposure</button>
+                  <button type="button" class="btn btn-ghost" id="se-sample-btn">Load Sample Bio</button>
+                  <button type="button" class="btn btn-ghost" id="se-clear-btn">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="se-results" aria-live="polite">
+            <div class="card"><div class="card-body"><p class="empty-state">Enter bio or public text to identify excessive details, misuse scenarios, and reduction tips.</p></div></div>
+          </div>
+        </section>
+
+        <!-- 7. Credential Safety (NO PASSWORD INPUT BOX EVER) -->
+        <section id="section-credential-safety" class="content-section" aria-labelledby="heading-credential-safety" hidden>
+          <div class="section-header-row">
+            <div>
+              <h2 id="heading-credential-safety" class="section-heading">Credential Safety</h2>
+              <p class="section-desc">Safe credential hygiene guidance and authorized external breach-check services. No passwords are ever requested here.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="cred-refresh-btn">Refresh Guidance</button>
+          </div>
+
+          <div class="notice-banner notice-safe" role="note">
+            <span class="notice-icon" aria-hidden="true">✓</span>
+            <div><strong>Zero Password Collection:</strong> This application intentionally contains <strong>no password input field</strong>. Never type your real passwords into untrusted tools. <strong>Important:</strong> Seeing a <em>public email address does not mean your account is compromised</em>.</div>
+          </div>
+
+          <div class="dashboard-grid mb-20">
+            <article class="card">
+              <div class="card-header"><h3>Why Password Reuse Is Risky</h3></div>
+              <div class="card-body">
+                <ul class="clean-list">
+                  <li><strong>Credential Stuffing:</strong> Attackers test email/password pairs leaked from one site across banking, email, and shopping accounts automatically.</li>
+                  <li><strong>Single Breach Impact:</strong> One reused password turns a minor third-party breach into account takeover across critical services.</li>
+                  <li><strong>Public Email ≠ Compromised:</strong> An exposed email address only creates spam/phishing targeting risk — it does not prove a password leaked.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><h3>Stronger Defense: MFA &amp; Passkeys</h3></div>
+              <div class="card-body">
+                <ul class="clean-list">
+                  <li><strong>Passkeys / Hardware Keys:</strong> Phishing-resistant sign-in tied to your device and the real domain.</li>
+                  <li><strong>Authenticator App (TOTP):</strong> Prefer app-based codes over SMS where possible to reduce SIM-swap risk.</li>
+                  <li><strong>Password Manager:</strong> Generate unique 16+ character passwords for every account so no breach cascades.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div id="cred-dynamic-content" aria-live="polite">
+            <div class="card"><div class="card-body"><p class="empty-state">Loading authorized external service links from backend...</p></div></div>
+          </div>
+        </section>
+
+        <!-- 8. Scan History -->
+        <section id="section-history" class="content-section" aria-labelledby="heading-history" hidden>
+          <div class="section-header-row">
+            <div>
+              <h2 id="heading-history" class="section-heading">Scan History</h2>
+              <p class="section-desc">Privacy-conscious local metadata log (raw sensitive values are never stored).</p>
+            </div>
+            <button type="button" class="btn btn-danger" id="clear-history-btn">Clear History</button>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table" aria-label="Scan history">
+                <thead>
+                  <tr>
+                    <th scope="col">Scan ID</th>
+                    <th scope="col">Timestamp</th>
+                    <th scope="col">Input Size</th>
+                    <th scope="col">Findings</th>
+                    <th scope="col">Max Risk</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody">
+                  <tr><td colspan="6" class="empty-state">No scan history recorded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Analytics -->
+        <section id="section-analytics" class="content-section" aria-labelledby="heading-analytics" hidden>
+          <div class="section-header-row">
+            <div>
+              <h2 id="heading-analytics" class="section-heading">Analytics</h2>
+              <p class="section-desc">Aggregated metadata metrics, category distribution, and sliding-window rate-limit status.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="refresh-analytics-btn">Refresh Metrics</button>
+          </div>
+
+          <div class="dashboard-grid mb-20">
+            <article class="card">
+              <div class="card-header"><h3>Findings by Category</h3></div>
+              <div class="card-body" id="analytics-categories">
+                <p class="empty-state">No category metrics recorded yet.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><h3>Engine Performance &amp; Health</h3></div>
+              <div class="card-body">
+                <dl class="stats-list">
+                  <div class="stats-row"><dt>Backend Engine</dt><dd id="stat-engine-version">C++17 PDG Server</dd></div>
+                  <div class="stats-row"><dt>Total Recorded Entries</dt><dd id="stat-total-scans">0</dd></div>
+                  <div class="stats-row"><dt>Average Risk Score</dt><dd id="stat-avg-risk">0 / 100</dd></div>
+                  <div class="stats-row"><dt>Average Duration</dt><dd id="stat-avg-time">0 ms</dd></div>
+                  <div class="stats-row"><dt>Total Bytes Logged</dt><dd id="stat-total-bytes">0 B</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-header"><h3>Records by Risk Level</h3></div>
+              <div class="card-body" id="analytics-risk-levels">
+                <p class="empty-state">No risk-level distribution recorded yet.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><h3>API Sliding-Window Rate Limit</h3></div>
+              <div class="card-body">
+                <dl class="stats-list">
+                  <div class="stats-row"><dt>Window Duration</dt><dd id="rl-window">60 s</dd></div>
+                  <div class="stats-row"><dt>Requests in Window</dt><dd id="rl-usage">0 / 60</dd></div>
+                  <div class="stats-row"><dt>Remaining Capacity</dt><dd id="rl-remaining">60</dd></div>
+                  <div class="stats-row"><dt>Limiter Status</dt><dd id="rl-status"><span class="badge badge-low">● OK</span></dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 10. Settings -->
+        <section id="section-settings" class="content-section" aria-labelledby="heading-settings" hidden>
+          <h2 id="heading-settings" class="section-heading">Settings</h2>
+          <p class="section-desc">Configure active detection categories, risk thresholds, and privacy safeguards used by the backend engine.</p>
+
+          <div class="card">
+            <div class="card-body">
+              <form id="settings-form">
+                <fieldset class="fieldset">
+                  <legend>Enabled Sensitive Data Categories</legend>
+                  <div class="checkbox-grid">
+                    <label class="checkbox-label"><input type="checkbox" name="cat" value="email" checked /> Email Addresses</label>
+                    <label class="checkbox-label"><input type="checkbox" name="cat" value="phone" checked /> Phone Numbers</label>
+                    <label class="checkbox-label"><input type="checkbox" name="cat" value="credit_card" checked /> Payment Cards</label>
+                    <label class="checkbox-label"><input type="checkbox" name="cat" value="bank_account" checked /> Bank Accounts</label>
+                    <label class="checkbox-label"><input type="checkbox" name="cat" value="govt_id" checked /> Government IDs</label>
+                    <label class="checkbox-label"><input type="checkbox" name="cat" value="password" checked /> Passwords</label>
+                    <label class="checkbox-label"><input type="checkbox" name="cat" value="api_key" checked /> API Keys &amp; Tokens</label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                  <legend>Privacy &amp; Storage</legend>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="setting-store-raw" disabled />
+                    Privacy lock active: raw sensitive text is never stored in local history
+                  </label>
+                </fieldset>
+
+                <div class="form-group">
+                  <label for="setting-high-threshold" class="form-label">Critical Risk Threshold (0–100)</label>
+                  <input type="number" id="setting-high-threshold" class="form-input" min="1" max="100" value="75" />
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. Owner-Only Digital Footprint Self-Search -->
+        <section id="section-owner-search" class="content-section" aria-labelledby="heading-owner-search" hidden>
+          <div class="section-header-row">
+            <div>
+              <h2 id="heading-owner-search" class="section-heading">Owner-Only Digital Footprint Self-Search</h2>
+              <p class="section-desc">Verify ownership via dual-channel OTP (phone + email) and registered identity confirmation before viewing your scoped digital footprint.</p>
+            </div>
+            <span class="badge badge-info">🔒 Zero-Trust Owner Gate</span>
+          </div>
+
+          <!-- 4-Step Progress Stepper -->
+          <ol class="owner-stepper" id="owner-stepper" aria-label="Verification steps">
+            <li class="owner-step active" data-step="1">
+              <span class="owner-step-num" aria-hidden="true">1</span>
+              <span class="owner-step-label">Identity Input</span>
+            </li>
+            <li class="owner-step" data-step="2">
+              <span class="owner-step-num" aria-hidden="true">2</span>
+              <span class="owner-step-label">Dual-Channel OTP</span>
+            </li>
+            <li class="owner-step" data-step="3">
+              <span class="owner-step-num" aria-hidden="true">3</span>
+              <span class="owner-step-label">Name Match Gate</span>
+            </li>
+            <li class="owner-step" data-step="4">
+              <span class="owner-step-num" aria-hidden="true">4</span>
+              <span class="owner-step-label">My Footprint</span>
+            </li>
+          </ol>
+
+          <div id="owner-error" class="notice-banner notice-warn hidden" role="alert"></div>
+
+          <!-- Step 1: Identity Input -->
+          <div id="owner-step-1" class="owner-step-panel">
+            <div class="notice-banner notice-info" role="note">
+              <span class="notice-icon" aria-hidden="true">ℹ</span>
+              <div>
+                <strong>Dev-Mode OTP Delivery:</strong> For local security testing, the 6-digit phone and email OTPs are logged exclusively in the <strong>server terminal</strong> (never returned in browser JSON responses).
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Step 1: Enter Your Registered Contact &amp; Identity Details</h3>
+                <span class="badge badge-neutral">Dual-Channel Verification</span>
+              </div>
+              <div class="card-body">
+                <form id="owner-initiate-form" novalidate>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="owner-phone" class="form-label">Phone Number (Required)</label>
+                      <input type="tel" id="owner-phone" class="form-input" placeholder="e.g., +919876543210" autocomplete="tel" required />
+                      <span class="form-hint">10-digit local or E.164 format (e.g., <code>+919876543210</code>).</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="owner-email" class="form-label">Email Address (Required)</label>
+                      <input type="email" id="owner-email" class="form-input" placeholder="e.g., alice.verma@example.com" autocomplete="email" required />
+                      <span class="form-hint">Must match the email registered with your profile.</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="owner-claimed-name-init" class="form-label">Full Registered Name (Optional)</label>
+                      <input type="text" id="owner-claimed-name-init" class="form-input" placeholder="e.g., Alice Verma" autocomplete="name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="owner-social-handle-init" class="form-label">Social Handle (Optional)</label>
+                      <input type="text" id="owner-social-handle-init" class="form-input" placeholder="e.g., @user_a_insta" />
+                    </div>
+                  </div>
+                  <div class="form-actions mt-12">
+                    <button type="submit" class="btn btn-primary" id="owner-initiate-btn">Send Dual-Channel OTPs</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Dual-Channel OTP Verification -->
+          <div id="owner-step-2" class="owner-step-panel hidden" hidden>
+            <div class="notice-banner notice-warn" role="alert">
+              <span class="notice-icon" aria-hidden="true">⚠</span>
+              <div>
+                <strong>Strict Lockout Policy:</strong> Both the 6-digit Phone OTP and 6-digit Email OTP must match. <strong>Any wrong OTP immediately triggers a 401 Account Lockout</strong> requiring team approval.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Step 2: Verify Dual-Channel OTPs</h3>
+                <span class="badge badge-info" id="owner-otp-timer" aria-live="polite">⏱ 05:00</span>
+              </div>
+              <div class="card-body">
+                <p class="section-desc" id="owner-otp-dest">OTPs sent to your masked phone and email. Check the server terminal for dev-mode codes.</p>
+                <form id="owner-otp-form" novalidate>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="owner-phone-otp" class="form-label">Phone OTP (6 digits)</label>
+                      <input type="text" id="owner-phone-otp" class="form-input mono-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="owner-email-otp" class="form-label">Email OTP (6 digits)</label>
+                      <input type="text" id="owner-email-otp" class="form-input mono-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required />
+                    </div>
+                  </div>
+                  <div class="form-actions mt-12">
+                    <button type="submit" class="btn btn-primary" id="owner-verify-otp-btn">Verify Both OTPs</button>
+                    <button type="button" class="btn btn-ghost" id="owner-otp-back-btn">Start Over</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Identity & Name Match Gate -->
+          <div id="owner-step-3" class="owner-step-panel hidden" hidden>
+            <div class="card">
+              <div class="card-header">
+                <h3>Step 3: Identity &amp; Name Confirmation Gate</h3>
+                <span class="badge badge-info">🔐 Owner Match Required</span>
+              </div>
+              <div class="card-body">
+                <p class="section-desc">Enter your registered full name (and optionally one of your social handles) to unlock your scoped digital footprint.</p>
+                <div id="owner-name-error" class="notice-banner notice-warn hidden" role="alert"></div>
+                <form id="owner-name-form" novalidate>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="owner-verify-name" class="form-label">Registered Full Name (Required)</label>
+                      <input type="text" id="owner-verify-name" class="form-input" placeholder="Enter your registered name" autocomplete="name" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="owner-verify-handle" class="form-label">Social Handle (Optional)</label>
+                      <input type="text" id="owner-verify-handle" class="form-input" placeholder="e.g., @user_a_insta" />
+                      <span class="form-hint">If provided, must belong to your verified profile.</span>
+                    </div>
+                  </div>
+                  <div class="form-actions mt-12">
+                    <button type="submit" class="btn btn-primary" id="owner-verify-name-btn">Confirm Identity</button>
+                    <button type="button" class="btn btn-ghost" id="owner-step3-logout-btn">Sign Out</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Scoped Digital Footprint Dashboard -->
+          <div id="owner-step-4" class="owner-step-panel hidden" hidden>
+            <div class="status-strip" id="owner-verified-summary"></div>
+
+            <div class="card mb-20">
+              <div class="card-header">
+                <h3>Filter Your Scoped Footprint Records</h3>
+                <button type="button" class="btn btn-danger btn-sm" id="owner-logout-btn">Lock / Sign Out</button>
+              </div>
+              <div class="card-body">
+                <form id="owner-filter-form" class="form-grid" novalidate>
+                  <div class="form-group">
+                    <label for="owner-filter-handle" class="form-label">Filter by Handle</label>
+                    <input type="text" id="owner-filter-handle" class="form-input" placeholder="e.g., @user_a_insta" />
+                  </div>
+                  <div class="form-group">
+                    <label for="owner-filter-platform" class="form-label">Filter by Platform</label>
+                    <input type="text" id="owner-filter-platform" class="form-input" placeholder="e.g., instagram, github" />
+                  </div>
+                  <div class="form-actions full-span">
+                    <button type="submit" class="btn btn-primary btn-sm" id="owner-filter-btn">Apply Filter</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="owner-filter-clear-btn">Clear Filters</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div id="owner-footprint-results" aria-live="polite">
+              <div class="card"><div class="card-body"><p class="empty-state">Loading your verified digital footprint...</p></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. How It Works -->
+        <section id="section-how-it-works" class="content-section" aria-labelledby="heading-how-it-works" hidden>
+          <div class="section-header-row">
+            <div>
+              <h2 id="heading-how-it-works" class="section-heading">How It Works</h2>
+              <p class="section-desc">End-to-end architecture, security controls, and offline demo dataset guide for Personal Data Guardian.</p>
+            </div>
+            <span class="badge badge-demo">◈ Demo Purposes Only</span>
+          </div>
+
+          <div class="notice-banner notice-demo" role="note">
+            <span class="notice-icon" aria-hidden="true">◈</span>
+            <div>
+              <strong>Demo Purposes Only — Offline Local Simulation:</strong>
+              <ul class="clean-list mt-12">
+                <li>Everything runs 100% locally in C++17 on <code>127.0.0.1:8080</code>.</li>
+                <li>OTPs are printed exclusively in the server terminal (<code>[DEV-MODE OTP]</code>) — no real SMS or email is sent.</li>
+                <li>All public-profile, impersonation, and owner-vault records are <strong>offline fictional demo data</strong> (<code>data/owner_vault.json</code>, <code>demo_fictional_catalog</code>) — nothing connects to Instagram, GitHub, Reddit, or any external site.</li>
+              </ul>
+            </div>
+          </div>
+
+          <article class="card mb-20">
+            <div class="card-header">
+              <h3>Step-by-Step: How Our Project Works</h3>
+              <span class="badge badge-info">5-Stage Security Pipeline</span>
+            </div>
+            <div class="card-body">
+              <div class="how-pipeline-grid">
+                <div class="tier-card tier-exposed">
+                  <h4><span class="badge badge-info">Step 1</span> Enter Identity Details</h4>
+                  <p>Provide your registered phone number, email address, and optional name &amp; social handle in <strong>Owner-Only Search</strong>.</p>
+                </div>
+                <div class="tier-card tier-exposed">
+                  <h4><span class="badge badge-info">Step 2</span> Dual-Channel OTP Verification</h4>
+                  <p>The server generates 2 independent CSPRNG 6-digit codes hashed with HMAC-SHA256 (5-min TTL) and checks both in constant time.</p>
+                </div>
+                <div class="tier-card tier-risk">
+                  <h4><span class="badge badge-critical">Step 3</span> Zero-Tolerance 401 Lockout &amp; Team Approval</h4>
+                  <p>Any wrong OTP immediately locks the phone &amp; email as <code>LOCKED_401</code>; submit an appeal for team review at <code>/admin/approvals</code>.</p>
+                </div>
+                <div class="tier-card tier-risk">
+                  <h4><span class="badge badge-high">Step 4</span> Identity &amp; Name Match Gate</h4>
+                  <p>Anti-spoofing confirmation blocks foreign handles (like <code>@victim_insta</code>) with zero oracle leaks and a 3-retry limit.</p>
+                </div>
+                <div class="tier-card tier-incident">
+                  <h4><span class="badge badge-low">Step 5</span> Scoped Digital Footprint &amp; Privacy Checks</h4>
+                  <p>Access owner-only footprint records plus Username Correlation, Impersonation Check, Phishing &amp; Message Analysis, Social Engineering, Credential Safety, combined Exposure Report, and metadata-only Scan History/Analytics.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card mb-20">
+            <div class="card-header">
+              <h3>Seeded Demo Accounts (Offline Vault)</h3>
+              <span class="badge badge-demo">◈ Ready for Testing</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" aria-label="Seeded demo accounts">
+                <thead>
+                  <tr>
+                    <th scope="col">Registered Name</th>
+                    <th scope="col">Phone Number</th>
+                    <th scope="col">Email Address</th>
+                    <th scope="col">Sample Social Handle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Alice Verma</strong></td>
+                    <td><code>+919876543210</code></td>
+                    <td><code>alice.verma@example.com</code></td>
+                    <td><code>@user_a_insta</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rohan Mehta</strong></td>
+                    <td><code>+919876543211</code></td>
+                    <td><code>rohan.mehta@example.com</code></td>
+                    <td><code>@victim_insta</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Priya Nair</strong></td>
+                    <td><code>+919876543212</code></td>
+                    <td><code>priya.nair@example.com</code></td>
+                    <td><code>@priya_nair_art</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="dashboard-grid mb-20">
+            <article class="card">
+              <div class="card-header"><h3>How to Connect Real Data (Summary)</h3></div>
+              <div class="card-body">
+                <ul class="clean-list">
+                  <li><strong>Official SMS / Email APIs:</strong> Replace dev-mode terminal OTP printing with transactional providers (e.g., Twilio, Amazon SES, or SendGrid).</li>
+                  <li><strong>HTTPS Transport:</strong> Use <code>libcurl</code> + <code>OpenSSL</code> (or a TLS reverse proxy) for encrypted outbound API calls and <code>Secure</code> cookies.</li>
+                  <li><strong>Official OAuth / REST APIs:</strong> Query only authorized, consent-granted platform APIs — never perform unauthorized scraping.</li>
+                  <li><strong>Production Database:</strong> Upgrade JSON file persistence to SQLite or PostgreSQL with parameterized queries.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><h3>Quick Actions</h3></div>
+              <div class="card-body">
+                <p class="section-desc">Jump directly to the Owner-Only verification flow, demo catalog search, or admin approval console.</p>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-primary" data-nav-jump="owner-search">Open Owner-Only Search</button>
+                  <button type="button" class="btn btn-secondary" data-nav-jump="profile-search">Open Username Search</button>
+                  <a href="/admin/approvals" class="btn btn-ghost">Open Admin Approvals ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full-Page 401 Unauthorized / Account Locked Overlay -->
+  <div id="lockout-screen" class="lockout-screen hidden" role="alertdialog" aria-modal="true" aria-labelledby="lockout-heading" tabindex="-1" hidden>
+    <div class="lockout-card">
+      <div class="lockout-header">
+        <span class="badge badge-critical" id="lockout-status-badge">▲ 401 LOCKED</span>
+        <span class="lockout-ref">Lock ID: <code id="lockout-id">—</code></span>
+      </div>
+      <h1 id="lockout-heading" class="lockout-title">401 Unauthorized — Account Locked</h1>
+      <p id="lockout-message" class="lockout-desc">Verification failed. Your phone and email have been locked to protect your digital footprint. Submit an appeal below to request team approval.</p>
+
+      <div id="lockout-appeal-error" class="notice-banner notice-warn hidden" role="alert"></div>
+
+      <form id="lockout-appeal-form" class="lockout-appeal-form" novalidate>
+        <div class="form-group">
+          <label for="lockout-appeal-reason" class="form-label">Reason for Appeal / Request Team Approval</label>
+          <textarea id="lockout-appeal-reason" class="code-textarea" rows="3" placeholder="Briefly explain why you are requesting an unlock (e.g., mistyped OTP code)..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="lockout-appeal-btn">Request Team Approval</button>
+          <button type="button" class="btn btn-secondary" id="lockout-check-btn">Check Lock Status</button>
+        </div>
+      </form>
+
+      <div id="lockout-pending-panel" class="hidden" hidden>
+        <div class="notice-banner notice-info" role="status">
+          <span class="notice-icon" aria-hidden="true">⏳</span>
+          <div>
+            <strong>Pending Team Approval:</strong> Your appeal has been recorded for Lock ID <code id="lockout-pending-id">—</code>. An administrator must approve and unlock your account at <code>/admin/approvals</code> before you can retry verification.
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="lockout-pending-check-btn">Check Lock Status</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

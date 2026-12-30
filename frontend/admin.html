@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Approvals — Personal Data Guardian</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a href="#admin-main" class="skip-link">Skip to main content</a>
+
+  <div class="admin-shell">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        </span>
+        <h1 class="page-title">Admin Lockout Approvals &amp; Security Audit</h1>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn btn-secondary btn-sm">← Back to Workspace</a>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="admin-refresh-btn" hidden>Refresh</button>
+        <button type="button" class="btn btn-danger btn-sm hidden" id="admin-signout-btn" hidden>Sign Out</button>
+      </div>
+    </header>
+
+    <div id="admin-sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="admin-alert-banner" class="alert-banner hidden" role="alert">
+      <span id="admin-alert-message"></span>
+      <button type="button" class="alert-close" id="admin-alert-close" aria-label="Dismiss notification">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <main id="admin-main" class="main-content" tabindex="-1">
+      <!-- Admin Token Prompt (kept in memory only) -->
+      <section id="admin-auth-section" class="card admin-auth-card" aria-labelledby="admin-auth-heading">
+        <div class="card-header">
+          <h2 id="admin-auth-heading" class="section-heading">Team Administrator Sign-In</h2>
+          <span class="badge badge-info">🔐 In-Memory Token Only</span>
+        </div>
+        <div class="card-body">
+          <div class="notice-banner notice-info" role="note">
+            <span class="notice-icon" aria-hidden="true">ℹ</span>
+            <div>
+              The admin token is stored strictly in browser memory for this tab session and is <strong>never</strong> written to <code>localStorage</code> or <code>sessionStorage</code>.
+            </div>
+          </div>
+          <div id="admin-auth-error" class="notice-banner notice-warn hidden" role="alert"></div>
+          <form id="admin-token-form" novalidate>
+            <div class="form-group">
+              <label for="admin-token-input" class="form-label">Admin Access Token (from server console / ADMIN_TOKEN env)</label>
+              <input type="password" id="admin-token-input" class="form-input mono-input" autocomplete="off" placeholder="Paste admin token..." required />
+            </div>
+            <div class="form-group">
+              <label for="admin-reviewer-input" class="form-label">Reviewer Identifier (Optional)</label>
+              <input type="text" id="admin-reviewer-input" class="form-input" placeholder="e.g., security_team" value="security_team" maxlength="64" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="admin-signin-btn">Authenticate &amp; Load Approvals</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard (visible after token verification) -->
+      <section id="admin-dashboard-section" class="hidden" hidden aria-label="Approvals and Audit Trail">
+        <div class="card mb-20">
+          <div class="card-header">
+            <h3>Account Lockouts &amp; Appeals</h3>
+            <span class="badge badge-neutral" id="admin-locks-count">0 records</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" aria-label="Account lockouts and appeals">
+              <thead>
+                <tr>
+                  <th scope="col">Lock Reference</th>
+                  <th scope="col">Masked Contact</th>
+                  <th scope="col">Locked At</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Reason &amp; Appeal</th>
+                  <th scope="col">Decision / Review Note</th>
+                </tr>
+              </thead>
+              <tbody id="admin-locks-tbody">
+                <tr><td colspan="6" class="empty-state">No account locks recorded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Security Audit Trail</h3>
+            <span class="badge badge-neutral" id="admin-audit-count">0 events</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" aria-label="Security audit trail">
+              <thead>
+                <tr>
+                  <th scope="col">Timestamp</th>
+                  <th scope="col">Event Type</th>
+                  <th scope="col">Actor Hash</th>
+                  <th scope="col">Metadata</th>
+                </tr>
+              </thead>
+              <tbody id="admin-audit-tbody">
+                <tr><td colspan="4" class="empty-state">No audit events recorded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
